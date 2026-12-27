@@ -17,3 +17,7 @@ Non-obvious caveats for running this repo in the Cursor Cloud VM (dependencies a
 - Webhook side effect: the welcome endpoint does a real `fetch(DISCORD_WEBHOOK_URL)`. Without a valid Discord webhook it returns 500. For local end-to-end verification, point `DISCORD_WEBHOOK_URL` at a local HTTP server that returns a 2xx (a 200/204 makes the endpoint return `{"status":"ok"}`).
 - Lint/format: `pnpm lint` (`biome check`). Auto-fix: `pnpm fix`. Typecheck: `pnpm typecheck`. Tests: `pnpm test:ci` for a one-shot coverage run (`pnpm test` is watch mode).
 - Worker bindings types are generated with `pnpm typegen` (`wrangler types --env-interface CloudflareBindings --strict-vars false`) into `worker-configuration.d.ts`. Re-run after Wrangler config (`wrangler.jsonc`) changes.
+
+## GitHub Actions
+
+After adding, removing, or renaming workflows or changing `uses:`, run [`gh actions-lock`](https://github.com/github/gh-actions-lock) and commit the updated `.github/workflows/actions.lock`. Run `gh actions-lock --verify` to check the result.
